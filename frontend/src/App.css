@@ -1,0 +1,12 @@
+body{font-family:Arial;margin:0;background:#f4f4f4}
+header{background:#002855;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header button{background:#fff;border:0;padding:8px 12px;border-radius:5px;cursor:pointer;margin-left:5px}
+header button:focus, input:focus, select:focus, textarea:focus, button:focus{outline:3px solid #f1c40f}
+.wrap{max-width:1000px;margin:auto;padding:15px}
+.card{background:#fff;padding:15px;border-radius:8px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;box-sizing:border-box}
+button.primary{background:#002855;color:#fff;border:0;padding:10px 15px;border-radius:5px;cursor:pointer}
+.badge{display:inline-block;padding:3px 8px;border-radius:10px;font-size:12px;color:#fff}
+.lost{background:#d35400}.found{background:#27ae60}.open{background:#2980b9}.returned{background:#7f8c8d}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
