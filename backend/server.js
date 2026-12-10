@@ -151,7 +151,7 @@ app.put('/api/admin/items/:id/return', auth, adminOnly, async (req, res) => {
   res.json({ message: 'Item marked as RETURNED' });
 });
 app.use(express.static(path.join(__dirname, '../frontend/dist')));
-app.get('*', (req, res, next) => {
+app.get('/{*splat}', (req, res) => {
   if (req.path.startsWith('/api')) return next();
   res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
 });
