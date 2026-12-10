@@ -9,7 +9,7 @@ const path = require('path');
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use(express.static(path.join(__dirname, '../frontend')));
+
 
 const SECRET = process.env.JWT_SECRET || 'ucu_secret_2026';
 
@@ -150,6 +150,10 @@ app.put('/api/admin/items/:id/return', auth, adminOnly, async (req, res) => {
   await db.query("UPDATE items SET status='returned' WHERE id=?", [req.params.id]);
   res.json({ message: 'Item marked as RETURNED' });
 });
-
+app.use(express.static(path.join(__dirname, '../frontend/dist')));
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api')) return next();
+  res.sendFile(path.join(__dirname, '../frontend/dist/index.html'));
+});
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log('Server running on port ' + PORT));
