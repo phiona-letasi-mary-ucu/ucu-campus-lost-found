@@ -1,6 +1,6 @@
 const mysql = require('mysql2');
 require('dotenv').config();
-
+console.log('DB target:', JSON.stringify(process.env.DB_HOST), JSON.stringify(process.env.DB_PORT));
 const pool = mysql.createPool({
   host: process.env.DB_HOST,
   user: process.env.DB_USER,
